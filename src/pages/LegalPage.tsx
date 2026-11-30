@@ -1,4 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
+import { CascadeWaveItem, DirectionalGlide } from '../components/EurekaAnimations';
+import { KineticHeadline } from '../components/MotionPrimitives';
 
 interface LegalPageProps {
   type: 'privacy' | 'terms' | 'cookies';
@@ -64,27 +66,34 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
   return (
     <div className="bg-white text-[#0B0F26] pt-28 pb-24">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#5F37D7] hover:text-[#447FE7] mb-6 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
-        </button>
-        <p className="text-xs font-semibold text-[#447FE7] mb-2">{doc.updated}</p>
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] mb-10">
-          {doc.title}
-        </h1>
+        <DirectionalGlide from="left">
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#5F37D7] hover:text-[#447FE7] mb-6 cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Home
+          </button>
+          <p className="text-xs font-semibold text-[#447FE7] mb-2">{doc.updated}</p>
+          <KineticHeadline
+            as="h1"
+            text={doc.title}
+            darkSurface={false}
+            className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] mb-10"
+          />
+        </DirectionalGlide>
 
         <div className="space-y-8">
-          {doc.sections.map((sec) => (
-            <section key={sec.heading} className="border-b border-[#0B0F26]/10 pb-6">
-              <h2 className="font-display font-bold text-xl text-[#0B0F26] mb-2">
-                {sec.heading}
-              </h2>
-              <p className="text-base text-[#525B7A] leading-relaxed">{sec.body}</p>
-            </section>
+          {doc.sections.map((sec, idx) => (
+            <CascadeWaveItem key={sec.heading} index={idx}>
+              <section className="rounded-2xl bg-[#F7F8FC] border border-[#0B0F26]/10 p-6 sm:p-7 hover:bg-white hover:border-[#5F37D7]/30 transition-colors">
+                <h2 className="font-display font-bold text-xl text-[#0B0F26] mb-2">
+                  {sec.heading}
+                </h2>
+                <p className="text-base text-[#525B7A] leading-relaxed">{sec.body}</p>
+              </section>
+            </CascadeWaveItem>
           ))}
         </div>
       </div>

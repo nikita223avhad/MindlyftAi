@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole } from 'lucide-react';
+import { ClipCurtain, DirectionalGlide, PerspectiveFlipCard } from '../components/EurekaAnimations';
 import { useAuth } from '../context/AuthContext';
 import type { AuthenticatedUser } from '../types';
 
@@ -76,29 +77,38 @@ export function LoginPage({ onNavigate }: LoginPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A19] pt-28 pb-20 px-5 sm:px-8 flex items-center justify-center">
-      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-white/15 bg-white shadow-2xl">
-        {/* Brand Side */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-[#5F37D7] to-[#447FE7] p-8 sm:p-10 text-white flex flex-col justify-between">
-          <div>
-            <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-6">
-              <LockKeyhole className="w-5 h-5 text-white" />
+    <div className="min-h-screen bg-[#070A19] pt-28 pb-20 px-5 sm:px-8 flex items-center justify-center relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-12 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-25 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #5F37D7 0%, #447FE7 50%, transparent 75%)' }}
+      />
+      <PerspectiveFlipCard className="w-full max-w-4xl relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-white/15 bg-white shadow-2xl">
+          {/* Brand Side */}
+          <ClipCurtain
+            direction="left"
+            className="lg:col-span-5 bg-gradient-to-br from-[#5F37D7] to-[#447FE7] p-8 sm:p-10 text-white flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-6">
+                <LockKeyhole className="w-5 h-5 text-white" />
+              </div>
+              <h1 className="font-display font-extrabold text-3xl leading-tight mb-4">
+                Welcome Back to MindLyft AI
+              </h1>
+              <p className="text-sm text-white/85 leading-relaxed">
+                Sign in to access your authenticated workspace, view submitted project inquiries, and
+                manage collaboration requests.
+              </p>
             </div>
-            <h1 className="font-display font-extrabold text-3xl leading-tight mb-4">
-              Welcome Back to MindLyft AI
-            </h1>
-            <p className="text-sm text-white/85 leading-relaxed">
-              Sign in to access your authenticated workspace, view submitted project inquiries, and
-              manage collaboration requests.
-            </p>
-          </div>
-          <div className="mt-8 pt-6 border-t border-white/20 text-xs text-white/85">
-            Protected by server-verified Bearer sessions and scrypt credential verification.
-          </div>
-        </div>
+            <div className="mt-8 pt-6 border-t border-white/20 text-xs text-white/85">
+              Protected by server-verified Bearer sessions and scrypt credential verification.
+            </div>
+          </ClipCurtain>
 
-        {/* Form Side */}
-        <div className="lg:col-span-7 p-8 sm:p-10 text-[#0B0F26]">
+          {/* Form Side */}
+          <DirectionalGlide from="right" delay={0.08} className="lg:col-span-7 p-8 sm:p-10 text-[#0B0F26]">
           {!forgotOpen ? (
             <>
               <div className="mb-6">
@@ -262,8 +272,9 @@ export function LoginPage({ onNavigate }: LoginPageProps) {
               </form>
             </div>
           )}
+          </DirectionalGlide>
         </div>
-      </div>
+      </PerspectiveFlipCard>
     </div>
   );
 }

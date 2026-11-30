@@ -12,6 +12,7 @@ import { LoginPage } from './pages/LoginPage';
 import { PortalPage } from './pages/PortalPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
+import { ProductsPage } from './pages/ProductsPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { RnDPage } from './pages/RnDPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -62,7 +63,11 @@ function AppShell() {
   }, []);
 
   const hasDarkHero =
-    route === '/' || route === '/rd' || route === '/login' || route === '/register';
+    route === '/' ||
+    route === '/portfolio' ||
+    route === '/rd' ||
+    route === '/login' ||
+    route === '/register';
 
   const renderPage = () => {
     if (route === '/') {
@@ -70,6 +75,9 @@ function AppShell() {
     }
     if (route === '/portfolio') {
       return <PortfolioPage onNavigate={navigate} onOpenCollab={openCollab} />;
+    }
+    if (route === '/products') {
+      return <ProductsPage onNavigate={navigate} onOpenCollab={openCollab} />;
     }
     if (route === '/services') {
       return <ServicesPage onNavigate={navigate} onOpenCollab={openCollab} />;

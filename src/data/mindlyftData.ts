@@ -696,39 +696,40 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'founder-md',
     group: 'Founder & MD',
-    name: 'Approved Leadership Profile',
+    name: 'Ms. Pooja Ahire',
     role: 'Founder & Managing Director',
-    bio: 'Approved biography placeholder synced with MindLyft AI About Us leadership structure. Update with verified executive name, portrait, and career bio.',
+    bio: 'Founder & Managing Director of MindLyft AI and Vice President of Kalam Centre, guiding intelligent automation strategy, institutional collaborations, and organizational vision.',
     expertise: ['AI Strategy', 'Product Vision', 'Enterprise Partnerships'],
-    isPlaceholder: true,
+    isPlaceholder: false,
     socials: {
-      linkedin: 'https://www.linkedin.com',
-      website: 'https://www.mindlyftai.com/about',
+      linkedin: 'https://www.linkedin.com/company/mindlyft-ai',
+      website: 'https://www.mindlyftai.com',
+    },
+  },
+  {
+    id: 'chairman-srijan',
+    group: 'Co-Founder & Directors',
+    name: 'Mr. Srijan Pal Singh',
+    role: 'Chairman',
+    bio: 'Chairman of MindLyft AI and Former Advisor to the President of India, Dr. A.P.J. Abdul Kalam, bringing public leadership, educational vision, and technology governance.',
+    expertise: ['Public Leadership', 'Technology Governance', 'Institutional Impact'],
+    isPlaceholder: false,
+    socials: {
+      linkedin: 'https://www.linkedin.com/company/mindlyft-ai',
+      website: 'https://www.mindlyftai.com',
     },
   },
   {
     id: 'cofounder-director-1',
     group: 'Co-Founder & Directors',
-    name: 'Approved Leadership Profile',
+    name: 'Mr. Mahesh Shinde',
     role: 'Co-Founder & Director',
-    bio: 'Approved leadership placeholder for Co-Founder & Director overseeing technology engineering, R&D execution, and organizational growth.',
-    expertise: ['Systems Architecture', 'R&D Governance', 'Client Delivery'],
-    isPlaceholder: true,
+    bio: 'Co-Founder & Director of MindLyft AI and Founder of Dnyandeep Academy, bridging academic excellence, educational technology, and enterprise platform execution.',
+    expertise: ['EdTech & Systems', 'Organizational Growth', 'Client Delivery'],
+    isPlaceholder: false,
     socials: {
-      linkedin: 'https://www.linkedin.com',
-      website: 'https://www.mindlyftai.com/about',
-    },
-  },
-  {
-    id: 'director-ops',
-    group: 'Co-Founder & Directors',
-    name: 'Approved Director Profile',
-    role: 'Director of Operations & Products',
-    bio: 'Approved leadership placeholder for Director leading product execution across EMELLOS, enterprise software suites, and delivery teams.',
-    expertise: ['Product Delivery', 'Enterprise Platforms', 'Operations'],
-    isPlaceholder: true,
-    socials: {
-      linkedin: 'https://www.linkedin.com',
+      linkedin: 'https://www.linkedin.com/company/mindlyft-ai',
+      website: 'https://www.mindlyftai.com',
     },
   },
   {
@@ -780,3 +781,339 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
   },
 ];
+
+export interface PortfolioLeader {
+  id: string;
+  name: string;
+  initials: string;
+  role: string;
+  credential: string;
+  accent: 'purple' | 'blue' | 'gradient';
+}
+
+export const PORTFOLIO_LEADERSHIP: PortfolioLeader[] = [
+  {
+    id: 'srijan-pal-singh',
+    name: 'Mr. Srijan Pal Singh',
+    initials: 'SP',
+    role: 'Chairman',
+    credential: 'Former Advisor to the President of India, Dr. A.P.J. Abdul Kalam',
+    accent: 'purple',
+  },
+  {
+    id: 'pooja-ahire',
+    name: 'Ms. Pooja Ahire',
+    initials: 'PA',
+    role: 'Founder & Managing Director',
+    credential: 'Vice President, Kalam Centre',
+    accent: 'gradient',
+  },
+  {
+    id: 'mahesh-shinde',
+    name: 'Mr. Mahesh Shinde',
+    initials: 'MS',
+    role: 'Co-Founder & Director',
+    credential: 'Founder, Dnyandeep Academy',
+    accent: 'blue',
+  },
+];
+
+export interface PortfolioServiceOffering {
+  number: string;
+  title: string;
+  description: string;
+  iconKey:
+    | 'compass'
+    | 'bot'
+    | 'workflow'
+    | 'message'
+    | 'brain'
+    | 'cpu'
+    | 'book'
+    | 'chart'
+    | 'code'
+    | 'users'
+    | 'globe'
+    | 'smartphone';
+}
+
+export const PORTFOLIO_TWELVE_SERVICES: PortfolioServiceOffering[] = [
+  {
+    number: '01',
+    title: 'AI Strategy & Consulting',
+    description: 'AI readiness audits, use-case discovery, ROI roadmaps and AI governance.',
+    iconKey: 'compass',
+  },
+  {
+    number: '02',
+    title: 'Agentic AI & AI Agents',
+    description:
+      'Autonomous and multi-agent systems that plan, use tools and act, with human approvals.',
+    iconKey: 'bot',
+  },
+  {
+    number: '03',
+    title: 'AI Automation & RPA',
+    description:
+      'Workflow automation and robotic process automation that remove repetitive manual work.',
+    iconKey: 'workflow',
+  },
+  {
+    number: '04',
+    title: 'AI Chatbots & Conversational AI',
+    description:
+      'Website, WhatsApp and voice agents for sales, support and appointment booking.',
+    iconKey: 'message',
+  },
+  {
+    number: '05',
+    title: 'Custom AI Development',
+    description:
+      'Bespoke machine-learning, NLP and computer-vision models built on your data.',
+    iconKey: 'brain',
+  },
+  {
+    number: '06',
+    title: 'SLM / LLM Solutions',
+    description:
+      'Model selection, fine-tuning and private deployment of small and large language models.',
+    iconKey: 'cpu',
+  },
+  {
+    number: '07',
+    title: 'RAG & Enterprise Knowledge AI',
+    description:
+      'Secure assistants that answer from your documents and systems, with citations.',
+    iconKey: 'book',
+  },
+  {
+    number: '08',
+    title: 'AI-Powered Analytics',
+    description: 'Dashboards, forecasting and natural-language insights from your business data.',
+    iconKey: 'chart',
+  },
+  {
+    number: '09',
+    title: 'AI Integration & Software Engineering',
+    description:
+      'Production-grade APIs, cloud deployment and integration with your CRM, ERP and systems.',
+    iconKey: 'code',
+  },
+  {
+    number: '10',
+    title: 'AI Outsourcing & Dedicated Teams',
+    description: 'Dedicated AI/ML engineers and delivery teams that work in your time zone.',
+    iconKey: 'users',
+  },
+  {
+    number: '11',
+    title: 'Website Development',
+    description: 'Fast, SEO-ready corporate websites, landing pages and e-commerce stores.',
+    iconKey: 'globe',
+  },
+  {
+    number: '12',
+    title: 'App Development',
+    description: 'iOS, Android and cross-platform mobile apps with AI features built in.',
+    iconKey: 'smartphone',
+  },
+];
+
+export interface PortfolioRoadmapStep {
+  step: string;
+  phase: string;
+  title: string;
+  description: string;
+}
+
+export const PORTFOLIO_DELIVERY_ROADMAP: PortfolioRoadmapStep[] = [
+  {
+    step: 'Step 01',
+    phase: 'Discover & Strategize',
+    title: 'Consultation',
+    description:
+      'We analyze your business processes and identify high-impact automation opportunities.',
+  },
+  {
+    step: 'Step 02',
+    phase: 'Build & Train',
+    title: 'Development',
+    description: 'Our team builds and trains your custom AI solution around your real workflows.',
+  },
+  {
+    step: 'Step 03',
+    phase: 'Launch & Optimize',
+    title: 'Deployment',
+    description:
+      'We deploy your solution into production and ensure dependable, ongoing operation.',
+  },
+];
+
+export interface PortfolioPlatformItem {
+  number: string;
+  name: string;
+  category: string;
+  summary: string;
+  features: string[];
+  productSlug?: string;
+}
+
+export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
+  {
+    number: '01',
+    name: 'CALIBIUPX',
+    category: 'Placement Assessment Software',
+    summary: 'Online assessments that measure student skills and readiness for placements.',
+    features: [
+      'Timed aptitude, technical and coding tests',
+      'Question bank and test creation',
+      'Automatic evaluation and scoring',
+      'Rankings and detailed performance reports',
+      'Dashboards for colleges and trainers',
+    ],
+  },
+  {
+    number: '02',
+    name: 'EMELLOS',
+    category: 'Email Campaigning & Newsletter Marketing Software',
+    summary:
+      'A platform for institutes and companies to design newsletters, send email campaigns to their own subscribers and see exactly what works.',
+    features: [
+      'Visual newsletter editor with ready-made templates',
+      'Live preview',
+      'Subscriber lists, CSV import and unsubscribe links',
+      'Send immediately or schedule campaigns',
+      'Analytics: open rate, click rate, bounces and top-clicked links',
+    ],
+    productSlug: 'emellos',
+  },
+  {
+    number: '03',
+    name: 'AWFICIO',
+    category: 'Human Resource Management System (HRMS)',
+    summary: 'Handles employee records and day-to-day HR work in one system.',
+    features: [
+      'Employee profiles and documents',
+      'Attendance and leave management',
+      'Payroll and payslips',
+      'Employee onboarding',
+      'Employee self-service portal',
+    ],
+    productSlug: 'hrms',
+  },
+  {
+    number: '04',
+    name: 'AWFISHUB',
+    category: 'Unified Enterprise Management & Performance Monitoring',
+    summary: 'One workspace to run teams and track company-wide performance.',
+    features: [
+      'Unified dashboard across departments',
+      'Task and project tracking',
+      'KPIs and individual and team performance monitoring',
+      'Reports and alerts',
+      'Role-based access',
+    ],
+    productSlug: 'department-monitoring-system',
+  },
+  {
+    number: '05',
+    name: 'RILLET',
+    category: 'AI Accountant',
+    summary: 'Automates routine accounting so finance teams save time.',
+    features: [
+      'Invoice and receipt capture',
+      'Automatic categorisation of transactions',
+      'Bank reconciliation',
+      'Ledgers and financial reports',
+      'Reminders and an accounting assistant',
+    ],
+  },
+  {
+    number: '06',
+    name: 'PLACEMENT ASSISTANCE SOFTWARE',
+    category: 'Placement Management',
+    summary: 'Manages the whole placement process, from student profile to job offer.',
+    features: [
+      'Student profiles and resumes',
+      'Company and drive management',
+      'Applications and shortlisting tracker',
+      'Interview scheduling and notifications',
+      'Placement statistics and reports',
+    ],
+  },
+  {
+    number: '07',
+    name: 'AI-POWERED RECRUITMENT PLATFORM',
+    category: 'AI Recruitment',
+    summary: 'Helps recruiters find and shortlist the right candidates faster with AI.',
+    features: [
+      'Job posting and application pipeline',
+      'AI resume screening and candidate ranking',
+      'Interview scheduling',
+      'Candidate communication',
+      'Hiring analytics',
+    ],
+  },
+  {
+    number: '08',
+    name: 'MINDLYFT CRM',
+    category: 'Customer Relationship Management',
+    summary:
+      'Captures every lead and follows it up until it becomes an admission, using automation and messaging.',
+    features: [
+      'Lead capture from Meta Ads, website forms, walk-ins and CSV imports',
+      'Smart assignment to the least-loaded counsellor or telecaller',
+      'Follow-ups with reminders and a missed follow-ups list',
+      'Bulk SMS, email and WhatsApp messaging',
+      'Click-to-call through a phone or company IVR',
+    ],
+    productSlug: 'crms',
+  },
+  {
+    number: '09',
+    name: 'MINDLYFT ERP',
+    category: 'Enterprise Resource Planning for Institutes',
+    summary:
+      'Runs the institute after admission: students, fees, courses and attendance in one place.',
+    features: [
+      'Admissions and student management',
+      'Fee collection and GST invoices',
+      'Courses and batches',
+      'One-tap attendance, flagging students below 75%',
+      'Super Admin console for client institutes and packages',
+    ],
+    productSlug: 'erp',
+  },
+];
+
+export interface PortfolioClientItem {
+  name: string;
+  sector: string;
+}
+
+export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
+  { name: 'Clevrr AI', sector: 'AI & Automation' },
+  { name: 'Devionx Technologies', sector: 'Technology Engineering' },
+  { name: 'Colega A', sector: 'Enterprise Solutions' },
+  { name: 'Stelloworks', sector: 'Digital Systems' },
+  { name: 'EZ', sector: 'Software & Commerce' },
+  { name: 'V-Ramp Automation', sector: 'Industrial Automation' },
+  { name: 'Rovel Drives', sector: 'Mobility & Drives' },
+  { name: 'Prakior', sector: 'Growth & Operations' },
+  { name: 'Derma Space Skin & Hair Clinic', sector: 'Healthcare & Clinics' },
+];
+
+export const MINDLYFT_OFFICIAL_CONTACT = {
+  phone: '+91 99703 44421',
+  phoneHref: 'tel:+919970344421',
+  email: 'solutions@mindlyftai.com',
+  emailHref: 'mailto:solutions@mindlyftai.com',
+  website: 'www.mindlyftai.com',
+  websiteHref: 'https://www.mindlyftai.com',
+  branches: 'Shivajinagar – Lucknow – Delhi',
+  headOffice:
+    '2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road, Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411044',
+  tagline: 'Think Future. Think Intelligence. Think MindLyft AI.',
+  pdfPath: '/assets/aistudio/MindLyftAI_Business_Automation_IT_Solutions_Print_CMYK_3mmBleed_fb9592ad.pdf',
+} as const;
+

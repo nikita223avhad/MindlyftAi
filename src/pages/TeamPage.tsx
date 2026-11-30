@@ -1,5 +1,6 @@
-import { Globe, Linkedin, Github, Users } from 'lucide-react';
-import { Reveal } from '../components/MotionPrimitives';
+import { Github, Globe, Linkedin, Users } from 'lucide-react';
+import { ClipCurtain, DirectionalGlide, PerspectiveFlipCard } from '../components/EurekaAnimations';
+import { KineticHeadline, Reveal, SpotlightCard } from '../components/MotionPrimitives';
 import { TEAM_MEMBERS } from '../data/mindlyftData';
 import type { TeamMember } from '../types';
 
@@ -23,9 +24,13 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
             <p className="text-xs font-semibold text-[#5F37D7] mb-3">MindLyft AI Leadership &amp; Teams</p>
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight text-[#0B0F26] max-w-3xl mb-5">
-              Meet the Minds Behind Innovation
-            </h1>
+            <KineticHeadline
+              as="h1"
+              text="Meet the Minds"
+              highlightText="Behind Innovation"
+              darkSurface={false}
+              className="font-display font-extrabold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-[#0B0F26] max-w-3xl mb-5"
+            />
             <p className="text-lg text-[#525B7A] max-w-3xl leading-relaxed">
               Our multidisciplinary organisation unites executive leadership, strategic advisors,
               AI &amp; robotics researchers, systems engineers, and software product builders.
@@ -47,23 +52,33 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
 
             return (
               <div key={groupName}>
-                <Reveal>
-                  <div className="flex items-center justify-between border-b border-[#0B0F26]/10 pb-3 mb-8">
+                <DirectionalGlide from="left">
+                  <div className="flex items-center justify-between border-b border-[#0B0F26]/10 pb-3 mb-8 relative">
                     <h2 className="font-display font-bold text-2xl text-[#0B0F26]">
                       {groupName}
                     </h2>
                     <span className="text-xs font-medium text-[#5F37D7]">MindLyft AI</span>
+                    <ClipCurtain
+                      direction="left"
+                      delay={0.15}
+                      className="absolute bottom-0 left-0 w-24 h-[2px]"
+                    >
+                      <span className="block w-full h-full bg-gradient-to-r from-[#5F37D7] to-[#447FE7]" />
+                    </ClipCurtain>
                   </div>
-                </Reveal>
+                </DirectionalGlide>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                   {members.map((member, idx) => (
-                    <Reveal key={member.id} delay={idx * 0.05}>
-                      <article className="group relative h-full rounded-2xl bg-[#F7F8FC] border border-[#0B0F26]/10 p-7 transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:border-[#5F37D7]/45 hover:shadow-xl flex flex-col justify-between">
+                    <PerspectiveFlipCard
+                      key={member.id}
+                      delay={idx * 0.05}
+                      tiltDirection={idx % 2 === 0 ? 'left' : 'right'}
+                    >
+                      <SpotlightCard className="group relative h-full rounded-2xl bg-[#F7F8FC] border border-[#0B0F26]/10 p-7 transition-all duration-300 hover:bg-white hover:border-[#5F37D7]/45 hover:shadow-xl">
                         <div>
-                          {/* Approved Portrait Placeholder */}
                           <div className="flex items-center gap-4 mb-5">
-                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5F37D7] to-[#447FE7] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5F37D7] to-[#447FE7] text-white flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
                               <Users className="w-7 h-7" />
                             </div>
                             <div>
@@ -81,7 +96,6 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             {member.bio}
                           </p>
 
-                          {/* Additional info revealed cleanly on hover/focus */}
                           <div className="pt-4 border-t border-[#0B0F26]/8">
                             <div className="text-[11px] font-semibold text-[#0B0F26] mb-1.5">
                               Core Focus Areas
@@ -94,7 +108,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
 
                         <div className="mt-6 pt-4 border-t border-[#0B0F26]/8 flex items-center justify-between">
                           <span className="text-[11px] font-medium text-[#525B7A]">
-                            Approved Profile Slot
+                            {member.isPlaceholder ? 'Approved Profile Slot' : 'Executive Leadership'}
                           </span>
                           <div className="flex items-center gap-2 transition-transform duration-300 group-hover:-translate-y-0.5">
                             {member.socials.linkedin && (
@@ -132,8 +146,8 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             )}
                           </div>
                         </div>
-                      </article>
-                    </Reveal>
+                      </SpotlightCard>
+                    </PerspectiveFlipCard>
                   ))}
                 </div>
               </div>
@@ -143,7 +157,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       </section>
 
       <section className="py-16 bg-[#F7F8FC] border-t border-[#0B0F26]/8">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <DirectionalGlide from="bottom" className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0B0F26] mb-3">
             Want to Collaborate or Join Our Engineering &amp; Research Teams?
           </h2>
@@ -154,11 +168,11 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
           <button
             type="button"
             onClick={() => onOpenCollab('Team & Careers Inquiry')}
-            className="px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-105 cursor-pointer"
+            className="btn-shimmer px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-105 cursor-pointer"
           >
             Connect With Us
           </button>
-        </div>
+        </DirectionalGlide>
       </section>
     </div>
   );

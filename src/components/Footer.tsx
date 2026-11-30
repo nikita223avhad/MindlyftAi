@@ -1,3 +1,4 @@
+import { DirectionalGlide } from './EurekaAnimations';
 import { DEPARTMENTS, PRODUCTS } from '../data/mindlyftData';
 
 interface FooterProps {
@@ -10,7 +11,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10">
           {/* Brand Summary */}
-          <div className="lg:col-span-1 space-y-4">
+          <DirectionalGlide from="bottom" delay={0} className="lg:col-span-1 space-y-4">
             <button
               type="button"
               onClick={() => onNavigate('/')}
@@ -32,11 +33,11 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="text-xs leading-relaxed text-white/65">
               Purpose-driven Artificial Intelligence, Robotics, Drones, R&amp;D, and enterprise technology engineering.
             </p>
-            <p className="text-xs text-white/50">hello@mindlyft.ai · Pune, India</p>
-          </div>
+            <p className="text-xs text-white/50">solutions@mindlyftai.com · Pimpri-Chinchwad, Pune</p>
+          </DirectionalGlide>
 
           {/* Column 1: COMPANY */}
-          <div>
+          <DirectionalGlide from="bottom" delay={0.05}>
             <h3 className="text-xs font-semibold tracking-wider text-white/90 mb-4">Company</h3>
             <ul className="space-y-2.5 text-sm text-white/65">
               <li>
@@ -60,10 +61,10 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
             </ul>
-          </div>
+          </DirectionalGlide>
 
           {/* Column 2: EXPLORE */}
-          <div>
+          <DirectionalGlide from="bottom" delay={0.1}>
             <h3 className="text-xs font-semibold tracking-wider text-white/90 mb-4">Explore</h3>
             <ul className="space-y-2.5 text-sm text-white/65">
               {DEPARTMENTS.map((dept) => (
@@ -78,10 +79,10 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </DirectionalGlide>
 
           {/* Column 3: PRODUCTS */}
-          <div>
+          <DirectionalGlide from="bottom" delay={0.15}>
             <h3 className="text-xs font-semibold tracking-wider text-white/90 mb-4">Products</h3>
             <ul className="space-y-2.5 text-sm text-white/65">
               {PRODUCTS.map((prod) => (
@@ -100,10 +101,10 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </DirectionalGlide>
 
           {/* Column 4: CONNECT WITH US */}
-          <div>
+          <DirectionalGlide from="bottom" delay={0.2}>
             <h3 className="text-xs font-semibold tracking-wider text-white/90 mb-4">Connect With Us</h3>
             <ul className="space-y-2.5 text-sm text-white/65">
               <li>
@@ -159,10 +160,10 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
             </ul>
-          </div>
+          </DirectionalGlide>
 
           {/* Column 5: LEGAL */}
-          <div>
+          <DirectionalGlide from="bottom" delay={0.25}>
             <h3 className="text-xs font-semibold tracking-wider text-white/90 mb-4">Legal</h3>
             <ul className="space-y-2.5 text-sm text-white/65">
               <li>
@@ -181,7 +182,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
             </ul>
-          </div>
+          </DirectionalGlide>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">

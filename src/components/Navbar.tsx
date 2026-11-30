@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, LogOut, Menu, User as UserIcon, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { DEPARTMENTS } from '../data/mindlyftData';
+import { DEPARTMENTS, PRODUCTS, SERVICES } from '../data/mindlyftData';
 
 interface NavbarProps {
   currentPath: string;
@@ -9,12 +9,14 @@ interface NavbarProps {
   hasDarkHero: boolean;
 }
 
+type OpenMenu = 'products' | 'services' | 'rd' | null;
+
 export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
   const { isAuthenticated, user, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -25,8 +27,8 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setServicesOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     document.addEventListener('mousedown', onClickOutside);
@@ -36,7 +38,7 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
   const isTransparent = hasDarkHero && !scrolled && !mobileOpen;
 
   const go = (path: string) => {
-    setServicesOpen(false);
+    setOpenMenu(null);
     setMobileOpen(false);
     onNavigate(path);
   };
@@ -51,6 +53,10 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
           ? 'text-[#5F37D7] font-semibold'
           : 'text-[#0B0F26]/75 hover:text-[#0B0F26]'
     }`;
+
+  const productsActive = currentPath === '/products' || currentPath.startsWith('/products/');
+  const servicesActive = currentPath === '/services';
+  const rdActive = currentPath === '/rd' || currentPath.startsWith('/departments/');
 
   return (
     <header
@@ -86,7 +92,7 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
         </button>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <nav ref={navRef} className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
           <button type="button" onClick={() => go('/')} className={`${navLinkClass(currentPath === '/')} cursor-pointer`}>
             Home
             {currentPath === '/' && (
@@ -105,38 +111,105 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
             )}
           </button>
 
-          {/* Services with Dropdown */}
+          {/* Products with Dropdown */}
           <div
-            ref={dropdownRef}
             className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
+            onMouseEnter={() => setOpenMenu('products')}
+            onMouseLeave={() => setOpenMenu((prev) => (prev === 'products' ? null : prev))}
           >
             <button
               type="button"
-              aria-expanded={servicesOpen}
-              onClick={() => setServicesOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(
-                currentPath === '/services' || currentPath.startsWith('/departments/')
-              )}`}
+              aria-expanded={openMenu === 'products'}
+              onClick={() => go('/products')}
+              className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(productsActive)}`}
             >
-              Services
+              Products
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  servicesOpen ? 'rotate-180' : ''
+                  openMenu === 'products' ? 'rotate-180' : ''
                 }`}
               />
-              {(currentPath === '/services' || currentPath.startsWith('/departments/')) && (
+              {productsActive && (
                 <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-[#5F37D7] to-[#447FE7] rounded-full" />
               )}
             </button>
 
-            {servicesOpen && (
+            {openMenu === 'products' && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[470px]">
+                <div className="rounded-2xl bg-white border border-[#0B0F26]/10 shadow-xl p-4 text-[#0B0F26]">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#0B0F26]/8">
+                    <div>
+                      <div className="text-xs font-semibold text-[#5F37D7]">Enterprise Platforms</div>
+                      <div className="text-sm font-bold text-[#0B0F26]">MindLyft AI Product Suite</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => go('/products')}
+                      className="text-xs font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] px-3 py-1.5 rounded-lg hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      All Products
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {PRODUCTS.map((prod) => (
+                      <button
+                        key={prod.slug}
+                        type="button"
+                        onClick={() => go(`/products/${prod.slug}`)}
+                        className="text-left p-2.5 rounded-xl hover:bg-[#F7F8FC] transition-colors group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-[#0B0F26] group-hover:text-[#5F37D7] transition-colors truncate">
+                            {prod.name === 'DEPARTMENT MONITORING SYSTEM'
+                              ? 'Department Monitoring'
+                              : prod.name === 'SALES TRACKER'
+                                ? 'Sales Tracker'
+                                : prod.name}
+                          </span>
+                          <span className="text-[10px] font-semibold text-[#447FE7] shrink-0">
+                            {prod.status}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[#525B7A] line-clamp-1 mt-0.5">
+                          {prod.category}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Services with Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu('services')}
+            onMouseLeave={() => setOpenMenu((prev) => (prev === 'services' ? null : prev))}
+          >
+            <button
+              type="button"
+              aria-expanded={openMenu === 'services'}
+              onClick={() => go('/services')}
+              className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(servicesActive)}`}
+            >
+              Services
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  openMenu === 'services' ? 'rotate-180' : ''
+                }`}
+              />
+              {servicesActive && (
+                <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-[#5F37D7] to-[#447FE7] rounded-full" />
+              )}
+            </button>
+
+            {openMenu === 'services' && (
               <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[440px]">
                 <div className="rounded-2xl bg-white border border-[#0B0F26]/10 shadow-xl p-4 text-[#0B0F26]">
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#0B0F26]/8">
                     <div>
-                      <div className="text-xs font-semibold text-[#5F37D7]">Capabilities & Labs</div>
+                      <div className="text-xs font-semibold text-[#5F37D7]">Technology Practices</div>
                       <div className="text-sm font-bold text-[#0B0F26]">Explore MindLyft AI Services</div>
                     </div>
                     <button
@@ -145,6 +218,67 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
                       className="text-xs font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] px-3 py-1.5 rounded-lg hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       All Services
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {SERVICES.slice(0, 6).map((service) => (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => go('/services')}
+                        className="text-left p-2.5 rounded-xl hover:bg-[#F7F8FC] transition-colors group cursor-pointer"
+                      >
+                        <div className="text-xs font-semibold text-[#0B0F26] group-hover:text-[#5F37D7] transition-colors line-clamp-1">
+                          {service.title}
+                        </div>
+                        <div className="text-[11px] text-[#525B7A] line-clamp-1 mt-0.5">
+                          {service.category}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* R&D with All Departments Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu('rd')}
+            onMouseLeave={() => setOpenMenu((prev) => (prev === 'rd' ? null : prev))}
+          >
+            <button
+              type="button"
+              aria-expanded={openMenu === 'rd'}
+              onClick={() => go('/rd')}
+              className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(rdActive)}`}
+            >
+              R&amp;D
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  openMenu === 'rd' ? 'rotate-180' : ''
+                }`}
+              />
+              {rdActive && (
+                <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-[#5F37D7] to-[#447FE7] rounded-full" />
+              )}
+            </button>
+
+            {openMenu === 'rd' && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[450px]">
+                <div className="rounded-2xl bg-white border border-[#0B0F26]/10 shadow-xl p-4 text-[#0B0F26]">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#0B0F26]/8">
+                    <div>
+                      <div className="text-xs font-semibold text-[#5F37D7]">Labs &amp; Engineering Divisions</div>
+                      <div className="text-sm font-bold text-[#0B0F26]">R&amp;D &amp; All Departments</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => go('/rd')}
+                      className="text-xs font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] px-3 py-1.5 rounded-lg hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Explore R&amp;D
                     </button>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -169,13 +303,6 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
             )}
           </div>
 
-          <button type="button" onClick={() => go('/rd')} className={`${navLinkClass(currentPath === '/rd')} cursor-pointer`}>
-            R&amp;D
-            {currentPath === '/rd' && (
-              <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-[#5F37D7] to-[#447FE7] rounded-full" />
-            )}
-          </button>
-
           <button type="button" onClick={() => go('/team')} className={`${navLinkClass(currentPath === '/team')} cursor-pointer`}>
             Team
             {currentPath === '/team' && (
@@ -185,15 +312,15 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
         </nav>
 
         {/* Auth CTA Buttons */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           {isAuthenticated && user ? (
             <>
               <button
                 type="button"
                 onClick={() => go('/portal')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   isTransparent
-                    ? 'bg-white/15 text-white border border-white/25 hover:bg-white/25'
+                    ? 'bg-[#0C1232]/85 text-white border border-white/20 hover:bg-white/15'
                     : 'bg-[#F7F8FC] text-[#0B0F26] border border-[#0B0F26]/10 hover:border-[#5F37D7]/40'
                 }`}
               >
@@ -206,7 +333,7 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
                   await logout();
                   go('/');
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign Out
@@ -217,9 +344,9 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => go('/login')}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   isTransparent
-                    ? 'text-white border border-white/30 hover:bg-white/10'
+                    ? 'text-white bg-[#0C1232]/85 border border-white/20 hover:bg-white/15'
                     : 'text-[#0B0F26] border border-[#0B0F26]/15 hover:border-[#5F37D7] hover:text-[#5F37D7]'
                 }`}
               >
@@ -228,9 +355,9 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => go('/register')}
-                className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-sm hover:shadow-md hover:brightness-105 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-sm hover:shadow-md hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Register
+                Register →
               </button>
             </>
           )}
@@ -257,6 +384,7 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
             {[
               { label: 'Home', path: '/' },
               { label: 'Portfolio', path: '/portfolio' },
+              { label: 'Products', path: '/products' },
               { label: 'Services', path: '/services' },
               { label: 'R&D', path: '/rd' },
               { label: 'Team', path: '/team' },

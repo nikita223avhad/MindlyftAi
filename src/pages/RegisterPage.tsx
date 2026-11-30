@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { ClipCurtain, DirectionalGlide, PerspectiveFlipCard } from '../components/EurekaAnimations';
 import { useAuth } from '../context/AuthContext';
 import type { AuthenticatedUser } from '../types';
 
@@ -78,35 +79,44 @@ export function RegisterPage({ onNavigate }: RegisterPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A19] pt-28 pb-20 px-5 sm:px-8 flex items-center justify-center">
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-white/15 bg-white shadow-2xl">
-        {/* Left Brand Panel */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-[#5F37D7] to-[#447FE7] p-8 sm:p-10 text-white flex flex-col justify-between">
-          <div>
-            <div className="text-xs font-semibold text-white/80 mb-3">MindLyft AI Account</div>
-            <h1 className="font-display font-extrabold text-3xl leading-tight mb-4">
-              Create Your MindLyft AI Portal Account
-            </h1>
-            <p className="text-sm text-white/85 leading-relaxed">
-              Register to manage project collaborations, request product early access across
-              EMELLOS and upcoming enterprise suites, and connect with our R&amp;D teams.
-            </p>
-          </div>
-
-          <div className="mt-10 pt-6 border-t border-white/20 space-y-3 text-xs text-white/90">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>Passwords protected with cryptographic salted scrypt hashing</span>
+    <div className="min-h-screen bg-[#070A19] pt-28 pb-20 px-5 sm:px-8 flex items-center justify-center relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-10 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-25 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #447FE7 0%, #5F37D7 50%, transparent 75%)' }}
+      />
+      <PerspectiveFlipCard tiltDirection="right" className="w-full max-w-5xl relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-white/15 bg-white shadow-2xl">
+          {/* Left Brand Panel */}
+          <ClipCurtain
+            direction="left"
+            className="lg:col-span-5 bg-gradient-to-br from-[#5F37D7] to-[#447FE7] p-8 sm:p-10 text-white flex flex-col justify-between"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white/80 mb-3">MindLyft AI Account</div>
+              <h1 className="font-display font-extrabold text-3xl leading-tight mb-4">
+                Create Your MindLyft AI Portal Account
+              </h1>
+              <p className="text-sm text-white/85 leading-relaxed">
+                Register to manage project collaborations, request product early access across
+                EMELLOS and upcoming enterprise suites, and connect with our R&amp;D teams.
+              </p>
             </div>
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>Authenticated portal access verified on the server</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Right Form Panel */}
-        <div className="lg:col-span-7 p-8 sm:p-10 text-[#0B0F26]">
+            <div className="mt-10 pt-6 border-t border-white/20 space-y-3 text-xs text-white/90">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Passwords protected with cryptographic salted scrypt hashing</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Authenticated portal access verified on the server</span>
+              </div>
+            </div>
+          </ClipCurtain>
+
+          {/* Right Form Panel */}
+          <DirectionalGlide from="right" delay={0.08} className="lg:col-span-7 p-8 sm:p-10 text-[#0B0F26]">
           <div className="mb-6">
             <h2 className="font-display font-bold text-2xl text-[#0B0F26]">Register</h2>
             <p className="text-sm text-[#525B7A] mt-1">
@@ -281,8 +291,9 @@ export function RegisterPage({ onNavigate }: RegisterPageProps) {
               Login
             </button>
           </p>
+          </DirectionalGlide>
         </div>
-      </div>
+      </PerspectiveFlipCard>
     </div>
   );
 }
